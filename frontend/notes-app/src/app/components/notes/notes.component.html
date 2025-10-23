@@ -1,0 +1,100 @@
+<div class="notes-container">
+  <!-- Header -->
+  <header class="notes-header">
+    <div class="header-content">
+      <div class="user-info">
+        <h1>Mis Notas</h1>
+        <p *ngIf="currentUser">Bienvenido, {{ currentUser.firstName }} {{ currentUser.lastName }}</p>
+      </div>
+      <div class="header-actions">
+        <button class="create-btn" (click)="toggleCreateNote()" *ngIf="!isCreatingNote">
+          <span class="plus-icon">+</span>
+          Nueva Nota
+        </button>
+        <button class="logout-btn" (click)="logout()">
+          Cerrar Sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Create Note Form -->
+  <div class="create-note-form" *ngIf="isCreatingNote">
+    <div class="form-card">
+      <h3>Crear Nueva Nota</h3>
+      <input
+        type="text"
+        placeholder="Título de la nota"
+        [(ngModel)]="newNote.title"
+        class="note-title-input"
+      />
+      <textarea
+        placeholder="Contenido de la nota..."
+        [(ngModel)]="newNote.content"
+        class="note-content-input"
+        rows="6"
+      ></textarea>
+      <div class="form-actions">
+        <button class="save-btn" (click)="createNote()">Guardar</button>
+        <button class="cancel-btn" (click)="toggleCreateNote()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner-large"></div>
+    <p>Cargando notas...</p>
+  </div>
+
+  <!-- Notes Grid -->
+  <div class="notes-grid" *ngIf="!isLoading">
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="notes.length === 0">
+      <div class="empty-icon">📝</div>
+      <h3>No tienes notas aún</h3>
+      <p>Crea tu primera nota para comenzar</p>
+      <button class="create-first-btn" (click)="toggleCreateNote()">
+        Crear Primera Nota
+      </button>
+    </div>
+
+    <!-- Note Cards -->
+    <div class="note-card" *ngFor="let note of notes">
+      <!-- View Mode -->
+      <div *ngIf="editingNoteId !== note.id" class="note-view">
+        <div class="note-header">
+          <h3 class="note-title">{{ note.title }}</h3>
+          <div class="note-actions">
+            <button class="edit-btn" (click)="startEdit(note)">✏️</button>
+            <button class="delete-btn" (click)="deleteNote(note.id)">🗑️</button>
+          </div>
+        </div>
+        <div class="note-content">
+          {{ note.content }}
+        </div>
+        <div class="note-footer">
+          <span class="note-date">{{ formatDate(note.updatedAt) }}</span>
+        </div>
+      </div>
+
+      <!-- Edit Mode -->
+      <div *ngIf="editingNoteId === note.id" class="note-edit">
+        <input
+          type="text"
+          [(ngModel)]="editNote.title"
+          class="edit-title-input"
+        />
+        <textarea
+          [(ngModel)]="editNote.content"
+          class="edit-content-input"
+          rows="6"
+        ></textarea>
+        <div class="edit-actions">
+          <button class="save-btn" (click)="updateNote(note.id)">Guardar</button>
+          <button class="cancel-btn" (click)="cancelEdit()">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

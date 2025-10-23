@@ -1,0 +1,52 @@
+# .NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.json
+appsettings.*.json
+!appsettings.Development.json.template
+
+# Angular
+node_modules/
+dist/
+.angular/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Temporary files
+tmp/
+temp/
+
+# Package managers
+package-lock.json
+yarn.lock
+
+# Build outputs
+wwwroot/dist/
+
+# User secrets
+secrets.json
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
